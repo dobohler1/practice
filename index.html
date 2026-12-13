@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Practice</title>
+<meta name="robots" content="noindex,nofollow">
+<style>
+:root{
+  --bg:#f6f4ef; --card:#fffdf8; --ink:#1d1f24; --soft:#5d626c; --line:#ddd8cc;
+  --accent:#1f5f7a; --accent-ink:#fff; --good:#2e7d4f; --warn:#b7791f; --bad:#b23b3b; --chip:#ece8dd;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#15171b; --card:#1d2026; --ink:#eceae4; --soft:#a2a7b1; --line:#333842;
+  --accent:#6bb6d6; --accent-ink:#0f1114; --good:#62c28a; --warn:#e0b25a; --bad:#e57f7f; --chip:#282c34;
+}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:24px 18px 80px}
+h1{font-size:28px;margin:0 0 4px;letter-spacing:-.01em}
+h2{font-size:21px;margin:0 0 10px}
+h3{font-size:16px;margin:18px 0 6px}
+p{margin:0 0 12px}
+.sub{color:var(--soft);margin-bottom:18px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0 20px;position:sticky;top:0;background:var(--bg);padding:8px 0;z-index:5}
+nav button{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer}
+nav button[aria-selected=true]{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.btn{border:0;background:var(--accent);color:var(--accent-ink);padding:11px 18px;border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--accent)}
+.btn:disabled{opacity:.45;cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:5px 11px;border-radius:999px;font-size:14px;cursor:pointer;user-select:none}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.q{font-size:25px;line-height:1.3;font-weight:600;margin:6px 0 4px;min-height:66px;letter-spacing:-.01em}
+.cat{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--soft)}
+.clock{font-variant-numeric:tabular-nums;font-size:44px;font-weight:700;margin:10px 0 6px}
+.bar{position:relative;height:14px;border-radius:7px;background:var(--chip);overflow:hidden;margin-bottom:4px}
+.bar .zone{position:absolute;top:0;bottom:0;left:37.5%;width:37.5%;background:color-mix(in srgb,var(--good) 30%,transparent)}
+.bar .fill{position:absolute;top:0;bottom:0;left:0;width:0;background:var(--accent);opacity:.85}
+.ticks{display:flex;justify-content:space-between;font-size:12px;color:var(--soft);margin-bottom:12px}
+.verdict{font-weight:600;margin:8px 0 12px}
+.verdict.good{color:var(--good)} .verdict.warn{color:var(--warn)} .verdict.bad{color:var(--bad)}
+label.check{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line);cursor:pointer}
+label.check input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--chip);border-radius:10px;padding:10px;text-align:center}
+.stat b{display:block;font-size:24px;font-variant-numeric:tabular-nums}
+.stat span{font-size:12px;color:var(--soft)}
+textarea,input[type=text]{width:100%;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 10px;font:inherit;font-size:16px;resize:vertical}
+textarea{min-height:58px}
+.field{margin-bottom:10px}
+.field label{display:block;font-size:13px;font-weight:600;color:var(--soft);margin-bottom:4px}
+.hint{font-size:14px;color:var(--soft)}
+ul,ol{margin:0 0 12px;padding-left:22px} li{margin-bottom:5px}
+.shape{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0 6px}
+.shape div{background:var(--chip);border-radius:10px;padding:12px}
+.shape b{display:block;margin-bottom:3px}
+.panel[hidden]{display:none}
+video.cam{width:100%;max-height:320px;background:#000;border-radius:10px;margin:10px 0 4px;display:block}
+audio{width:100%;margin:10px 0 4px}
+.recdot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--bad);margin-right:6px;animation:bl 1s infinite}
+@keyframes bl{50%{opacity:.25}}
+.msg{color:var(--warn);font-size:14px;margin:6px 0}
+.take{border-top:1px solid var(--line);padding:12px 0}
+.take:first-child{border-top:0}
+.take .tq{font-weight:600}
+.take .tm{font-size:13px;color:var(--soft);margin:2px 0 8px}
+.mini{border:1px solid var(--line);background:var(--chip);color:var(--ink);padding:5px 11px;border-radius:8px;font:inherit;font-size:14px;cursor:pointer;text-decoration:none;display:inline-block}
+.mini.star.on{background:var(--warn);border-color:var(--warn);color:#000}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:4px 0 14px}
+.steps div{background:var(--chip);border-radius:10px;padding:9px 10px;font-size:14px}
+.steps b{display:block}
+@media (max-width:560px){.steps{grid-template-columns:repeat(2,1fr)}}
+table{border-collapse:collapse;width:100%;font-size:15px} td,th{border-bottom:1px solid var(--line);padding:7px 6px;text-align:left;vertical-align:top}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.shape{grid-template-columns:1fr}.q{font-size:22px}}
+@media print{
+  nav,.btn,.noprint{display:none!important}
+  .panel[hidden]{display:block!important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .card{break-inside:avoid;border-color:#bbb;background:#fff}
+  textarea,input[type=text]{border-color:#bbb;background:#fff;color:#000}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Interview Practice</h1>
+<p class="sub">An interview is a 25-minute conversation with one adult. Nobody is grading your answers against a key. They want to find out what you're like when you talk about things you care about. That is a skill, and it gets better the same way a race does: you record it, watch it, and go again.</p>
+
+<nav role="tablist">
+  <button data-tab="seat" aria-selected="true">Record</button>
+  <button data-tab="takes" aria-selected="false">My Takes</button>
+  <button data-tab="stories" aria-selected="false">Story Bank</button>
+  <button data-tab="projects" aria-selected="false">Projects &amp; Books</button>
+  <button data-tab="schools" aria-selected="false">Schools</button>
+  <button data-tab="rules" aria-selected="false">How to answer</button>
+</nav>
+
+<!-- ============ HOT SEAT ============ -->
+<section class="panel" id="seat">
+  <div class="card">
+    <div class="steps noprint">
+      <div><b>1 · Draw</b>Get a question.</div>
+      <div><b>2 · Record</b>Camera at eye level. Start recording, then answer.</div>
+      <div><b>3 · Watch</b>All of it, once.</div>
+      <div><b>4 · Redo or keep</b>One redo, then keep the better take.</div>
+    </div>
+    <div class="chips noprint" id="modes"></div>
+    <div class="chips noprint" id="cats"></div>
+    <div class="cat" id="qcat">&nbsp;</div>
+    <div class="q" id="qtext">Draw a question to begin.</div>
+    <video class="cam noprint" id="preview" autoplay muted playsinline hidden></video>
+    <div class="msg noprint" id="msg" hidden></div>
+    <div class="clock" id="clock">0:00</div>
+    <div class="bar"><div class="zone"></div><div class="fill" id="fill"></div></div>
+    <div class="ticks"><span>0</span><span>0:45</span><span>1:30</span><span>2:00</span></div>
+    <div class="row noprint">
+      <button class="btn" id="draw">Draw a question</button>
+      <button class="btn ghost" id="go" disabled>Record answer</button>
+    </div>
+    <div id="after" hidden>
+      <div id="playwrap"></div>
+      <div class="verdict" id="verdict"></div>
+      <p class="hint" id="watchhint">Watch the whole take before you check anything.</p>
+      <p class="hint" id="phonehint">Watch the take on the other device before you check anything. Keep the good ones in an album called "Takes."</p>
+      <label class="check"><input type="checkbox" id="c1"><span>My <b>first sentence</b> answered the question.</span></label>
+      <label class="check"><input type="checkbox" id="c2"><span>I gave a <b>real example</b>: a specific day, project, race or person.</span></label>
+      <label class="check"><input type="checkbox" id="c3"><span>I <b>stopped clean</b>. No "so… yeah."</span></label>
+      <div class="row" style="margin-top:12px">
+        <button class="btn" id="log">Keep this take</button>
+        <button class="btn ghost" id="again">Redo it</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>Your numbers</h2>
+    <div class="stats">
+      <div class="stat"><b id="sToday">0</b><span>takes today (goal 5)</span></div>
+      <div class="stat"><b id="sTotal">0</b><span>takes total</span></div>
+      <div class="stat"><b id="sZone">–</b><span>in the 45–90 s zone</span></div>
+      <div class="stat"><b id="sPts">–</b><span>average checks (of 3)</span></div>
+    </div>
+    <p class="hint" style="margin-top:12px" id="cover"></p>
+  </div>
+
+  <div class="card">
+    <h2>Ways to play</h2>
+    <ul>
+      <li><b>Five a day.</b> Five recorded answers, about ten minutes with the watching. Mix the categories.</li>
+      <li><b>Take two.</b> Redo one answer every day. Play both takes and say out loud what got better.</li>
+      <li><b>Sound off.</b> Watch a take with the volume at zero. Do you look like someone who likes what he's talking about?</li>
+      <li><b>Eyes closed.</b> Listen without looking. Count every "um," "like" and "thing."</li>
+      <li><b>Story Match.</b> Draw a question. Within five seconds, say which story from your Story Bank fits. Then tell it.</li>
+      <li><b>Three-second rule.</b> Curveballs only. Before you answer, stay silent for a slow count of three. Thinking before you talk looks good, not bad.</li>
+      <li><b>With a partner.</b> They read the question and ask one follow-up you didn't expect. Answer the follow-up too.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ============ TAKES ============ -->
+<section class="panel" id="takes" hidden>
+  <div class="card">
+    <h2>My Takes</h2>
+    <p>If you record with "Record on this device," every take you keep is saved here, on this device, in this browser. If you record on a separate phone, your takes live in its photo album and this list stays empty. Star the one you'd be glad to show someone. Once a week, sit down with a parent and watch the starred ones together.</p>
+    <p class="hint">Good ones to share outside the house: a Build Log, "teach me something in one minute," explaining an idea in science. Answers about weaknesses, grades or family stay here.</p>
+    <p class="hint" id="takeCount"></p>
+  </div>
+  <div class="card" id="takeList"><p class="hint">No takes yet. Record one.</p></div>
+</section>
+
+<!-- ============ STORIES ============ -->
+<section class="panel" id="stories" hidden>
+  <div class="card">
+    <h2>Story Bank</h2>
+    <p>Most interview questions are the same request in different clothes: <i>tell me about a time</i>. If you have six true stories ready, you can answer almost anything. Write notes, not sentences. You'll tell the story a little differently every time, and that's the point. A memorized answer sounds memorized.</p>
+    <p class="hint">Need ideas? Something hard you did just to see if you could. A time you started at the bottom. Something you built or coded. A time you taught or helped someone. Something you run or sell. A time you were the only one like you in the room. A time you and an adult saw a problem differently. Something you're still trying to figure out.</p>
+  </div>
+  <div id="storyCards"></div>
+</section>
+
+<!-- ============ PROJECTS ============ -->
+<section class="panel" id="projects" hidden>
+  <div class="card">
+    <h2>Project Deep-Dives</h2>
+    <p>Anything on your resume is fair game. If it says "checkers game with AI logic," someone who knows computer science may ask how the computer picks its move. Knowing that you built it is not enough. You need to be able to say <b>how it works</b>, in plain words, to a person who has never seen it.</p>
+    <p>Fill in one card per project. Open the actual code or pick up the actual thing while you do it. If you can't fill in a box, that's the part to go figure out. It is fine to say "my teacher helped with that part," as long as you can explain what that part does.</p>
+    <p class="hint">Test for every card: could a smart adult who doesn't code repeat your "how it works" back to you? Then: could a programmer ask you one more question and get a real answer?</p>
+  </div>
+  <div id="projectCards"></div>
+  <div class="card">
+    <h2>Build Log: the 60-second video</h2>
+    <p>For each finished card, record one video. Use a phone if you need to walk around the thing, or the Record tab (pick "Your projects") if it fits on the desk. Show it working while you talk. No script. Glance at your card, then put it down.</p>
+    <ol>
+      <li><b>What it is</b> (10 seconds). "This is a checkers game I wrote in Python. The computer plays against you."</li>
+      <li><b>How it works</b> (25 seconds). The one idea that makes it go.</li>
+      <li><b>The hardest part</b> (15 seconds). A bug or a decision, and what you did.</li>
+      <li><b>What's next</b> (10 seconds). What you'd add or fix.</li>
+    </ol>
+    <p>Then write a two-sentence caption. Use the exact technical word at least once (sensor, loop, function, magnitude, whatever fits) and don't use "thing," "stuff" or "cool."</p>
+    <p class="hint">Watch it once before you show anyone. Same checks as the Record tab: did the first sentence say what it is, did you show something specific, did you stop clean? Record first. A parent decides later what gets posted and where.</p>
+  </div>
+  <div class="card">
+    <h2>Book Cards</h2>
+    <p>Your resume lists three astrophysics books. That means "tell me about one of them" is coming. Having read a book and being able to talk about it are different skills. Fill in a card for each, with the book open.</p>
+  </div>
+  <div id="bookCards"></div>
+  <div class="card">
+    <h2>One Idea: the 60-second explainer</h2>
+    <p>Pick one idea from one of your books and explain it to the camera in a minute. No slides. A drawing on paper or an object in your hand is allowed.</p>
+    <ol>
+      <li><b>The idea</b> (10 seconds). Say it in one sentence.</li>
+      <li><b>The comparison</b> (25 seconds). What everyday thing is it like? Where does the comparison break?</li>
+      <li><b>How we know</b> (15 seconds). What did someone measure or see?</li>
+      <li><b>The open question</b> (10 seconds). What does it make you wonder?</li>
+    </ol>
+    <p class="hint">Use the real word (redshift, dark matter, event horizon) and then say what it means. Three ideas per book gives you nine videos. Record them on the Record tab with "Learning" selected, or on a phone.</p>
+  </div>
+</section>
+
+<!-- books live inside the projects panel; see bookCards -->
+<!-- ============ SCHOOLS ============ -->
+<section class="panel" id="schools" hidden>
+  <div class="card">
+    <h2>Why this school?</h2>
+    <p>Every interviewer asks it. "It's a great school with strong academics" is true of all of them, so it tells them nothing. Run the <b>swap test</b>: if your answer still works with a different school's name in it, it isn't an answer yet.</p>
+    <p>You already designed your ideal school on paper. Use it. For each real school, find where it matches Nova Oak Prep and where it doesn't. If the interviewer has read your essay, you'll be ready. If they haven't, you have something no other applicant can say.</p>
+    <p class="hint">Where to look: the course catalog (find the highest math and computer science classes), the student newspaper, the swim team's results page, the clubs list, the school's own video channel.</p>
+  </div>
+  <div id="schoolCards"></div>
+</section>
+
+<!-- ============ RULES ============ -->
+<section class="panel" id="rules" hidden>
+  <div class="card">
+    <h2>The shape of a good answer</h2>
+    <div class="shape">
+      <div><b>1 · Answer</b>Say the answer in your first sentence. Don't warm up.</div>
+      <div><b>2 · Example</b>One real thing that happened. A day, a project, a race, a person.</div>
+      <div><b>3 · So what</b>One sentence on what it changed or what it shows. Then stop.</div>
+    </div>
+    <p class="hint">That takes 45 to 90 seconds. Under 20 seconds, the interviewer has to do all the work. Over two minutes, they've stopped listening.</p>
+    <table>
+      <tr><th style="width:34%">Question</th><th>Thin</th><th>Full</th></tr>
+      <tr><td>"What's your favorite class?"</td><td>"Math."</td><td>"Math. Last month we did proofs in geometry and I liked that there's more than one way to get there. I usually try to find a second way after I find the first."</td></tr>
+    </table>
+    <p class="hint" style="margin-top:10px">The full one is made up. Yours has to be true.</p>
+  </div>
+
+  <div class="card">
+    <h2>Things worth knowing</h2>
+    <ul>
+      <li><b>It's a conversation.</b> You can ask them things in the middle, not only at the end. "Do students here do that?" is a great sentence.</li>
+      <li><b>You're allowed to think.</b> "Let me think about that for a second" is a normal thing adults say.</li>
+      <li><b>You're allowed not to know.</b> "I don't know yet, but here's how I'd find out" beats a made-up answer.</li>
+      <li><b>Same energy.</b> Talk about your school day the way you talk about a physics idea that just clicked. The interviewer can't tell you're interested unless you show it.</li>
+      <li><b>Give credit and take credit.</b> Say what other people did for you, then say what <i>you</i> did.</li>
+      <li><b>Be kind about your current school.</b> Talk about what you want more of, not what's missing.</li>
+      <li><b>Hard questions are invitations.</b> A weakness or a grade you're not proud of: say what happened, what you did about it, and what's different now. Three sentences.</li>
+      <li><b>Dry humor is fine.</b> Smile so they know it's a joke.</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>First 30 seconds, last 30 seconds</h2>
+    <h3>Walking in</h3>
+    <ul>
+      <li>Stand up, look at them, say your name and "Nice to meet you."</li>
+      <li>Use their name once if you caught it.</li>
+      <li>The first question is small talk. Answer it with a full sentence and they relax, and so do you.</li>
+    </ul>
+    <h3>Walking out</h3>
+    <ul>
+      <li>Ask your two questions. Listen to the answers. Ask one follow-up.</li>
+      <li>"Thank you for your time. I enjoyed talking about ___." Fill the blank with something that really came up.</li>
+      <li>That night, write a three-sentence thank-you note that mentions that same thing.</li>
+    </ul>
+    <h3>On Zoom</h3>
+    <ul>
+      <li>Camera at eye level. Look at the lens when you talk, at the screen when you listen.</li>
+      <li>Light in front of you, not behind. Plain background. Door closed.</li>
+      <li>Laptop on a table, not your lap. Notifications off. Nothing in your hands.</li>
+      <li>Log in five minutes early with your full name showing.</li>
+    </ul>
+  </div>
+</section>
+
+<p class="hint noprint" style="margin-top:20px">Everything you type or record here is saved on this device only, in this browser. Print the page to get every section on paper.</p>
+</div>
+
+<script>
+const KEY='practice-v1';
+let S; try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){S={}}
+S.reps=S.reps||[]; S.text=S.text||{}; S.cats=S.cats||null;
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+
+const CATS={warm:'Warm-up',you:'About you',learn:'Learning',why:'Why this school',story:'Tell me about a time',hard:'Hard ones',curve:'Curveballs',tech:'Your projects',ask:'Your turn'};
+const Q={
+warm:["How's eighth grade going?","What did you do last weekend?","What's your favorite class right now, and why?","What do you do when you have a free afternoon?","Tell me a little about your family.","What's something you're looking forward to?","What's a typical day like for you?"],
+you:["Tell me about yourself.","How would your friends describe you?","How would one of your teachers describe you?","What are you most proud of?","What do you like to do outside of school?","What's something you're good at that isn't on your application?","What's something you've changed your mind about?","Who do you look up to, and why?","What makes you laugh?","Give me three words that describe you, and a reason for one of them."],
+learn:["What's the most interesting thing you've learned recently, in school or out?","Which subject is harder for you? What do you do about it?","What are you reading right now?","Tell me about a book that stuck with you.","Describe a project you pushed further than you had to.","What kind of teacher do you learn best from?","How do you get ready for something hard?","What do you want to learn in high school that you can't learn now?","Teach me something in one minute.","What's a question you can't stop thinking about?","Tell me about a time you solved a problem a different way than you were shown.","You list three astrophysics books. Which one would you hand to a friend, and why?","Explain one idea from a science book you've read, as if I've never heard of it.","What's a question about the universe that your books didn't answer?","What made you pick up a book about astrophysics in the first place?","Tell me about a scientist you've read about. What stayed with you?"],
+why:["Why are you interested in our school?","What are you looking for in a high school?","What would you add to our community?","Which clubs or teams would you join here?","What's one thing about your current school you'd want to bring with you?","What do you want from high school that you don't have now?","What do you think would be hard about coming here?","If you started a club here, what would it be?","You wrote about a school you designed. Tell me about it.","What did you notice when you visited or looked at our website?","How would you balance swimming with the workload here?"],
+story:["Tell me about a time something didn't go the way you wanted.","Tell me about a time you failed at something.","Tell me about a time you helped someone without being asked.","Tell me about a time you were a leader.","Tell me about a time you disagreed with a teacher or a coach.","What's the hardest thing you've ever done?","Tell me about working with someone you didn't get along with.","When was the last time you asked for help?","What does being a good teammate mean to you? Give me an example.","Tell me about a time you were the new person, or the only one like you in the room.","Tell me about something you make or sell.","Tell me about a time you taught somebody something."],
+hard:["What's a weakness of yours?","I see one grade that's lower than the rest. What happened there?","What would you change about your current school?","What will you do if you aren't admitted here?","What would your parents say you need to work on?","What do people get wrong about you?","You do a lot. If you had to drop one thing, what would it be?","What do you do when you're bored in class?","How do you handle it when someone is better than you at something?","Is there anything else you'd like me to know about you?"],
+curve:["If you had a free year with no school, what would you do?","If you could have dinner with anyone, living or dead, who would it be?","What's an invention the world needs?","What's something happening in the world that you've been following?","If you could teach a class, what would it be?","What's the best advice anyone has given you?","What would you do with $1,000 for your community?","What's something you believe that most people your age don't?","Explain your favorite idea in science to a seven-year-old.","What's a problem you'd like to help solve in the next ten years?"],
+tech:["Pick one project on your resume and tell me how it works.","How does your checkers program decide which move to make?","What was the hardest bug you've had to fix? How did you find it?","What's something your code can't do yet that you wish it could?","How does your car know where to go?","Tell me about the 3D model you made for your school.","Python or JavaScript: which do you like better, and why?","Which project would you start over, and what would you change?","What did you make the robot's lights do, and how?","You say you're interested in machine learning. What do you know about how it works?","What did you learn from running a business that you couldn't learn in class?","How do you figure something out when nobody around you knows the answer?"],
+ask:["Do you have any questions for me?","Ask me something you couldn't find on our website.","Ask me what students here do when they've finished the hardest class we offer.","Ask me a question about the swim team, then a follow-up to whatever I say."]
+};
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* tabs */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.panel').forEach(p=>p.hidden=p.id!==b.dataset.tab);
+  if(running)stop(true);
+  if(b.dataset.tab!=='seat')release();
+  if(b.dataset.tab==='takes')renderTakes();
+});
+
+/* categories */
+let on=new Set(S.cats||Object.keys(CATS));
+const catsEl=$('cats');
+Object.entries(CATS).forEach(([k,v])=>{
+  const c=document.createElement('span');c.className='chip'+(on.has(k)?' on':'');c.textContent=v;
+  c.onclick=()=>{on.has(k)?on.delete(k):on.add(k);if(!on.size)on.add(k);c.classList.toggle('on',on.has(k));S.cats=[...on];save()};
+  catsEl.appendChild(c);
+});
+
+/* recording mode */
+const MODES={none:'Recording on another device',video:'Record on this device',audio:'Sound only'};
+let mode=S.mode||'none',stream=null,rec=null,chunks=[],blob=null,blobUrl=null;
+const canRec=!!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder);
+if(!canRec)mode='none';
+function drawModes(){
+  const el=$('modes');el.innerHTML='';
+  Object.entries(MODES).forEach(([k,v])=>{
+    if(!canRec&&k!=='none')return;
+    const c=document.createElement('span');c.className='chip'+(mode===k?' on':'');c.textContent=v;
+    c.onclick=()=>{if(running)return;mode=k;S.mode=k;save();release();drawModes();label()};
+    el.appendChild(c);
+  });
+  if(!canRec)say('This browser can\'t record here. Use the timer and record on a phone, or try a different browser.');
+}
+function say(t){$('msg').textContent=t||'';$('msg').hidden=!t}
+function release(){if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$('preview').srcObject=null;$('preview').hidden=true}
+async function getStream(){
+  if(mode==='none')return null;
+  if(stream)return stream;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:true,video:mode==='video'?{width:{ideal:640},height:{ideal:360},facingMode:'user'}:false});
+    if(mode==='video'){$('preview').srcObject=stream;$('preview').hidden=false}
+    say('');return stream;
+  }catch(e){say('Couldn\'t reach the camera or microphone ('+e.name+'). Allow access when the browser asks, or switch to Timer only.');return null}
+}
+function label(){$('go').innerHTML=running?(rec?'<span class="recdot"></span>Stop':'Done'):(mode==='none'?'Start the clock':'Record answer')}
+function clearTake(){blob=null;if(blobUrl){URL.revokeObjectURL(blobUrl);blobUrl=null}$('playwrap').innerHTML=''}
+
+/* draw */
+let cur=null,running=false,t0=0,secs=0,tick=null;
+function draw(){
+  if(running)stop(true);
+  const seen=new Set(S.reps.map(r=>r.q));
+  let pool=[];on.forEach(k=>Q[k].forEach(q=>pool.push({k,q})));
+  const fresh=pool.filter(p=>!seen.has(p.q)&&(!cur||p.q!==cur.q));
+  const pick=(fresh.length?fresh:pool.filter(p=>!cur||p.q!==cur.q));
+  cur=pick[Math.floor(Math.random()*pick.length)]||pool[0];
+  show();
+}
+function show(){
+  $('qcat').textContent=CATS[cur.k];$('qtext').textContent=cur.q;
+  reset();$('go').disabled=false;label();
+}
+function reset(){secs=0;paint();clearTake();$('after').hidden=true;['c1','c2','c3'].forEach(i=>$(i).checked=false)}
+function paint(){
+  $('clock').textContent=Math.floor(secs/60)+':'+String(Math.floor(secs%60)).padStart(2,'0');
+  $('fill').style.width=Math.min(100,secs/120*100)+'%';
+}
+let starting=false;
+async function start(){
+  if(starting)return;starting=true;reset();
+  const s=await getStream();rec=null;chunks=[];
+  if(s){
+    try{
+      rec=new MediaRecorder(s,{videoBitsPerSecond:700000,audioBitsPerSecond:64000});
+      rec.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+      rec.onstop=()=>{
+        const type=rec.mimeType||(mode==='video'?'video/webm':'audio/webm');
+        blob=new Blob(chunks,{type});blobUrl=URL.createObjectURL(blob);
+        const m=document.createElement(mode==='video'?'video':'audio');
+        m.controls=true;m.src=blobUrl;if(mode==='video'){m.className='cam';m.playsInline=true}
+        $('playwrap').innerHTML='';$('playwrap').appendChild(m);
+        if(mode==='video')$('preview').hidden=true;
+      };
+      rec.start();
+    }catch(e){rec=null;say('Recording failed to start ('+e.name+'). The timer still works.')}
+  }
+  if($('preview').srcObject&&mode==='video')$('preview').hidden=false;
+  running=true;starting=false;t0=Date.now();label();
+  tick=setInterval(()=>{secs=(Date.now()-t0)/1000;paint();if(secs>180)stop()},200);
+}
+function stop(silent){
+  running=false;clearInterval(tick);secs=(Date.now()-t0)/1000;paint();
+  const had=rec&&rec.state!=='inactive';
+  if(had){if(silent)rec.onstop=null;rec.stop()}
+  label();
+  if(silent||secs<2){if(secs<2&&!silent)rec&&(rec.onstop=null);return}
+  const short=cur.k==='warm'||cur.k==='ask';
+  let m,c;
+  if(secs<20&&!short){m='Too short. Add the example.';c='bad'}
+  else if(secs<45){m=short?'Good length for this kind of question.':'A little thin. One more specific detail would do it.';c=short?'good':'warn'}
+  else if(secs<=90){m='In the zone.';c='good'}
+  else if(secs<=120){m='Getting long. Land it sooner.';c='warn'}
+  else{m='Too long. Answer, example, so what, stop.';c='bad'}
+  $('verdict').textContent=Math.round(secs)+' seconds. '+m;$('verdict').className='verdict '+c;
+  $('watchhint').hidden=!had;$('phonehint').hidden=had;
+  $('after').hidden=false;
+}
+$('draw').onclick=draw;
+$('go').onclick=()=>running?stop():start();
+$('again').onclick=()=>{reset();if(mode==='video'&&stream)$('preview').hidden=false};
+$('log').onclick=async()=>{
+  const short=cur.k==='warm'||cur.k==='ask';
+  const r={d:new Date().toISOString().slice(0,10),k:cur.k,q:cur.q,s:Math.round(secs),p:['c1','c2','c3'].filter(i=>$(i).checked).length,z:short?(secs>=10&&secs<=90):(secs>=45&&secs<=90)};
+  S.reps.push(r);save();
+  if(blob){try{await dbPut(Object.assign({t:Date.now(),star:false,blob:blob,type:blob.type},r))}catch(e){say('Couldn\'t save the recording in this browser. Use the Download button on a take to keep a copy.')}}
+  stats();draw();if(mode==='video'&&stream)$('preview').hidden=false;
+};
+document.addEventListener('keydown',e=>{
+  if(e.code!=='Space'||/TEXTAREA|INPUT|BUTTON/.test(document.activeElement.tagName))return;
+  if($('seat').hidden||!cur)return;e.preventDefault();running?stop():start();
+});
+
+/* saved takes (IndexedDB) */
+let dbp=null;
+function db(){return dbp||(dbp=new Promise((ok,no)=>{const r=indexedDB.open('practice',1);r.onupgradeneeded=()=>r.result.createObjectStore('takes',{keyPath:'id',autoIncrement:true});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)}))}
+function tx(m,f){return db().then(d=>new Promise((ok,no)=>{const t=d.transaction('takes',m),q=f(t.objectStore('takes'));t.oncomplete=()=>ok(q&&q.result);t.onerror=()=>no(t.error)}))}
+const dbPut=o=>tx('readwrite',s=>s.put(o)), dbAll=()=>tx('readonly',s=>s.getAll()), dbDel=id=>tx('readwrite',s=>s.delete(id));
+async function renderTakes(){
+  const box=$('takeList');let list=[];
+  try{list=await dbAll()}catch(e){box.innerHTML='<p class="hint">This browser isn\'t letting the page store recordings.</p>';return}
+  list.sort((a,b)=>b.t-a.t);
+  const mb=list.reduce((a,x)=>a+(x.blob?x.blob.size:0),0)/1e6;
+  $('takeCount').textContent=list.length?list.length+' takes saved, '+list.filter(x=>x.star).length+' starred, about '+mb.toFixed(0)+' MB.':'';
+  if(!list.length){box.innerHTML='<p class="hint">No takes yet. Record one.</p>';return}
+  box.innerHTML='';
+  list.forEach(x=>{
+    const d=document.createElement('div');d.className='take';
+    const ext=/mp4/.test(x.type)?'mp4':'webm';
+    d.innerHTML='<div class="tq">'+esc(x.q)+'</div><div class="tm">'+esc(x.d)+' · '+esc(CATS[x.k]||'')+' · '+x.s+' s · '+x.p+' of 3 checks</div><div class="pw"></div><div class="row"><button class="mini play">Play</button><button class="mini star'+(x.star?' on':'')+'">'+(x.star?'★ Starred':'☆ Star')+'</button><a class="mini dl">Download</a><button class="mini del">Delete</button></div>';
+    d.querySelector('.play').onclick=e=>{
+      const m=document.createElement(/^video/.test(x.type)?'video':'audio');m.controls=true;m.autoplay=true;m.src=URL.createObjectURL(x.blob);if(m.tagName==='VIDEO'){m.className='cam';m.playsInline=true}
+      d.querySelector('.pw').innerHTML='';d.querySelector('.pw').appendChild(m);e.target.remove();
+    };
+    d.querySelector('.star').onclick=async()=>{x.star=!x.star;await dbPut(x);renderTakes()};
+    const a=d.querySelector('.dl');a.href=URL.createObjectURL(x.blob);a.download=x.d+'-'+x.q.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,40)+'.'+ext;
+    d.querySelector('.del').onclick=async()=>{if(confirm('Delete this take?')){await dbDel(x.id);renderTakes()}};
+    box.appendChild(d);
+  });
+}
+drawModes();
+function stats(){
+  const r=S.reps,today=new Date().toISOString().slice(0,10);
+  $('sToday').textContent=r.filter(x=>x.d===today).length;
+  $('sTotal').textContent=r.length;
+  $('sZone').textContent=r.length?Math.round(r.filter(x=>x.z).length/r.length*100)+'%':'–';
+  $('sPts').textContent=r.length?(r.reduce((a,x)=>a+x.p,0)/r.length).toFixed(1):'–';
+  const seen=new Set(r.map(x=>x.q)),total=Object.values(Q).reduce((a,l)=>a+l.length,0);
+  const least=Object.keys(CATS).map(k=>[k,r.filter(x=>x.k===k).length]).sort((a,b)=>a[1]-b[1])[0];
+  $('cover').textContent=seen.size+' of '+total+' different questions answered.'+(r.length?' Least practiced: '+CATS[least[0]]+'.':'');
+}
+stats();
+
+/* saved text fields */
+function field(key,label,ph,one){
+  const v=esc(S.text[key]||'');
+  return '<div class="field"><label>'+label+'</label>'+(one
+    ?'<input type="text" data-k="'+key+'" value="'+v+'" placeholder="'+esc(ph||'')+'">'
+    :'<textarea data-k="'+key+'" placeholder="'+esc(ph||'')+'">'+v+'</textarea>')+'</div>';
+}
+let h='';
+for(let i=1;i<=6;i++){
+  h+='<div class="card"><h3 style="margin-top:0">Story '+i+'</h3>'+
+  field('s'+i+'t','Title','Three or four words you will remember',1)+
+  field('s'+i+'m','The moment','Where, when, who was there. One line.')+
+  field('s'+i+'d','What I did','The part that was your choice.')+
+  field('s'+i+'h','What happened','How it turned out. Numbers if you have them.')+
+  field('s'+i+'w','What it shows about me','One sentence.')+
+  field('s'+i+'q','Questions this story could answer','e.g. hardest thing, a failure, proud of',1)+'</div>';
+}
+$('storyCards').innerHTML=h;
+h='';
+for(let i=1;i<=6;i++){
+  h+='<div class="card"><h3 style="margin-top:0">Project '+i+'</h3>'+
+  field('p'+i+'n','Project name','',1)+
+  field('p'+i+'a','What it does','One sentence a person who doesn\'t code would understand.')+
+  field('p'+i+'b','How it works','The main idea. How does it decide, sense, calculate or move?')+
+  field('p'+i+'c','What I used','Language, libraries, parts, sensors, software.',1)+
+  field('p'+i+'d','The hardest part','A bug or a decision. What went wrong and how you found it.')+
+  field('p'+i+'e','A number','Versions, lines of code, hours, win rate, accuracy, size.',1)+
+  field('p'+i+'f','What I got help with, and from whom','',1)+
+  field('p'+i+'g','What I would build next','',1)+
+  '<label class="check"><input type="checkbox" data-c="p'+i+'v"'+(S.text['p'+i+'v']?' checked':'')+'><span>60-second Build Log recorded.</span></label></div>';
+}
+$('projectCards').innerHTML=h;
+h='';
+['Astrophysics for People in a Hurry','A Quantum Life','The Universe in a Mirror'].forEach((n,i)=>{
+  const k='b'+(i+1);if(S.text[k+'n']===undefined)S.text[k+'n']=n;
+  h+='<div class="card">'+field(k+'n','Book','',1)+
+  field(k+'a','What the book is about','Two sentences. Not the back cover.')+
+  field(k+'b','Three ideas from it I can explain','One line each. These become your videos.')+
+  field(k+'c','Something that surprised me or that I am not sure I believe','')+
+  field(k+'d','A question it left me with','')+
+  field(k+'e','Who I would give it to, and why','',1)+'</div>';
+});
+$('bookCards').innerHTML=h;
+h='';
+['Head-Royce','College Prep','Cranbrook','Athenian'].forEach((n,i)=>{
+  const k='sc'+(i+1);if(S.text[k+'n']===undefined)S.text[k+'n']=n;
+  h+='<div class="card">'+field(k+'n','School','',1)+
+  field(k+'a','Three specific things here I would actually use','A class by name, a program, a team. Not "great academics."')+
+  field(k+'b','Where it matches Nova Oak Prep, and one way it does not','')+
+  field(k+'c','What I would add to this school','Something you would do or start there.')+
+  field(k+'d','Two questions I cannot answer from the website','')+
+  '<label class="check"><input type="checkbox" data-c="'+k+'s"'+(S.text[k+'s']?' checked':'')+'><span>Swap test passed: this would <b>not</b> work with another school\'s name in it.</span></label></div>';
+});
+$('schoolCards').innerHTML=h;
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.k;if(k){S.text[k]=e.target.value;save()}});
+document.addEventListener('change',e=>{const k=e.target.dataset&&e.target.dataset.c;if(k){S.text[k]=e.target.checked;save()}});
+</script>
+</body>
+</html>
